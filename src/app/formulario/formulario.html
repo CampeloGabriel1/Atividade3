@@ -1,0 +1,147 @@
+<div class="container py-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Reserva de Viagem</h3>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="formulario" (ngSubmit)="onSubmit()">
+        <div
+          *ngIf="mensagemSucesso"
+          class="alert alert-success alert-dismissible fade show"
+          role="alert"
+        >
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Sua reserva foi enviada com sucesso!
+          <button
+            type="button"
+            class="btn-close"
+            (click)="mensagemSucesso = false"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="mb-4">
+          <label for="destino" class="form-label fw-bold">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i>Destino
+          </label>
+          <select
+            id="destino"
+            formControlName="destino"
+            class="form-select form-select-lg"
+            [class.is-invalid]="controls['destino'].invalid && controls['destino'].touched"
+          >
+            <option value="">Selecione seu destino</option>
+            <option *ngFor="let d of destinosDisponiveis" [value]="d">{{ d }}</option>
+          </select>
+          <div
+            class="invalid-feedback"
+            *ngIf="controls['destino'].errors?.['required'] && controls['destino'].touched"
+          >
+            Por favor, selecione um destino
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <label for="dataIda" class="form-label fw-bold">
+              <i class="bi bi-calendar-event text-primary me-2"></i>Data de Ida
+            </label>
+            <input
+              type="date"
+              id="dataIda"
+              formControlName="dataIda"
+              class="form-control form-control-lg"
+              [class.is-invalid]="
+                formulario.get('dataIda')?.invalid && formulario.get('dataIda')?.touched
+              "
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="formulario.get('dataIda')?.errors?.['required'] && formulario.get('dataIda')?.touched"
+            >
+              Data de ida é obrigatória
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="dataVolta" class="form-label fw-bold">
+              <i class="bi bi-calendar-check text-primary me-2"></i>Data de Volta
+            </label>
+            <input
+              type="date"
+              id="dataVolta"
+              formControlName="dataVolta"
+              class="form-control form-control-lg"
+              [class.is-invalid]="
+                formulario.get('dataVolta')?.invalid && formulario.get('dataVolta')?.touched
+              "
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="formulario.get('dataVolta')?.errors?.['required'] && formulario.get('dataVolta')?.touched"
+            >
+              Data de volta é obrigatória
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="numeroPessoas" class="form-label fw-bold">
+            <i class="bi bi-people-fill text-primary me-2"></i>Número de Passageiros
+          </label>
+          <input
+            type="number"
+            id="numeroPessoas"
+            formControlName="numeroPessoas"
+            class="form-control form-control-lg"
+            [class.is-invalid]="
+              formulario.get('numeroPessoas')?.invalid && formulario.get('numeroPessoas')?.touched
+            "
+            min="1"
+            max="5"
+          />
+          <div
+            class="invalid-feedback"
+            *ngIf="
+              formulario.get('numeroPessoas')?.invalid && formulario.get('numeroPessoas')?.touched
+            "
+          >
+            O número de passageiros deve estar entre 1 e 5
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="emailContato" class="form-label fw-bold">
+            <i class="bi bi-envelope-fill text-primary me-2"></i>E-mail para Contato
+          </label>
+          <input
+            type="email"
+            id="emailContato"
+            formControlName="emailContato"
+            class="form-control form-control-lg"
+            [class.is-invalid]="
+              formulario.get('emailContato')?.invalid && formulario.get('emailContato')?.touched
+            "
+            placeholder="seu@email.com"
+          />
+          <div
+            class="invalid-feedback"
+            *ngIf="
+              formulario.get('emailContato')?.invalid && formulario.get('emailContato')?.touched
+            "
+          >
+            Por favor, insira um e-mail válido
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="formulario.invalid">
+            <i class="bi bi-send-fill me-2"></i>
+            Enviar Reserva
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
